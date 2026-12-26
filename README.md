@@ -58,7 +58,14 @@ Options: `formatIssues` takes `'text'` or `'github'`. `createCommandRenderer` ta
 
 ## CLI
 
-`mermaid-check [PATH ...] [--format text|github] [--render-cmd PATH]` checks `.md` and `.mmd` files and walks directories in sorted order. Symbolic links are not followed. The CLI is exposed as `run(argv, io)` in `src/cli.ts`; the package declares no `bin` entry.
+Run it from a clone of this repository:
+
+```sh
+npm ci && npm run build
+node dist/bin.js README.md
+```
+
+`node dist/bin.js [PATH ...] [--format text|github] [--render-cmd PATH]` checks `.md` and `.mmd` files and walks directories in sorted order. Symbolic links are not followed. The `bin` field of `package.json` points at `dist/bin.js`.
 
 Exit codes: 0 no issues, 1 issues found, 2 usage error, I/O error or renderer start failure.
 
